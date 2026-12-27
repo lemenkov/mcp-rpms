@@ -34,10 +34,10 @@ install -Dpm0644 mcp-koji-cbs %{buildroot}%{_sysconfdir}/sysconfig/mcp-koji-cbs
 %systemd_post mcp-koji@.service
 
 %preun
-%systemd_preun mcp-koji@.service
+%systemd_preun mcp-koji@\*.service
 
 %postun
-%systemd_postun_with_restart mcp-koji@.service
+%systemd_postun_with_restart mcp-koji@\*.service
 
 %files -f %{pyproject_files}
 %doc README.md
