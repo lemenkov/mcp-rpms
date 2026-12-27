@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 Name:           mcp-koji
-Version:        1.1.0
+Version:        1.1.1
 Release:        %autorelease
 Summary:        MCP server for the Koji build system
 License:        Apache-2.0
