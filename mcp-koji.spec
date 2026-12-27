@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 Name:           mcp-koji
-Version:        1.0.0
+Version:        1.1.0
 Release:        %autorelease
 Summary:        MCP server for the Koji build system
 License:        Apache-2.0
@@ -22,24 +22,29 @@ target hub is configurable, so the same server works with Fedora Koji, CentOS
 CBS, RPM Fusion or any other Koji instance. It is a read-only client of the
 Koji XML-RPC API.
 
+It is packaged as a systemd template, one instance per hub: enable
+mcp-koji@fedora or mcp-koji@cbs, each configured from /etc/sysconfig/mcp-koji-*.
+
 %install -a
-install -Dpm0644 mcp-koji.service %{buildroot}%{_unitdir}/%{name}.service
-install -Dpm0644 mcp-koji.sysconfig %{buildroot}%{_sysconfdir}/sysconfig/%{name}
+install -Dpm0644 mcp-koji@.service %{buildroot}%{_unitdir}/mcp-koji@.service
+install -Dpm0644 mcp-koji-fedora %{buildroot}%{_sysconfdir}/sysconfig/mcp-koji-fedora
+install -Dpm0644 mcp-koji-cbs %{buildroot}%{_sysconfdir}/sysconfig/mcp-koji-cbs
 
 %post
-%systemd_post %{name}.service
+%systemd_post mcp-koji@.service
 
 %preun
-%systemd_preun %{name}.service
+%systemd_preun mcp-koji@.service
 
 %postun
-%systemd_postun_with_restart %{name}.service
+%systemd_postun_with_restart mcp-koji@.service
 
 %files -f %{pyproject_files}
 %doc README.md
-%config(noreplace) %{_sysconfdir}/sysconfig/%{name}
+%config(noreplace) %{_sysconfdir}/sysconfig/mcp-koji-fedora
+%config(noreplace) %{_sysconfdir}/sysconfig/mcp-koji-cbs
 %{_bindir}/mcp-koji
-%{_unitdir}/%{name}.service
+%{_unitdir}/mcp-koji@.service
 
 %changelog
 %autochangelog
