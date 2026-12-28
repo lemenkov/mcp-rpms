@@ -1,0 +1,38 @@
+From 487462970c4e74e0cc32f8d87dc182fdae8b36e2 Mon Sep 17 00:00:00 2001
+From: Peter Lemenkov <lemenkov@gmail.com>
+Date: Fri, 26 Jun 2026 16:59:23 +0200
+Subject: [PATCH 1/2] Add streamable HTTP
+
+Signed-off-by: Peter Lemenkov <lemenkov@gmail.com>
+Assisted-by: Claude (Anthropic) <https://claude.ai>
+---
+ mcp_nvd/main.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/mcp_nvd/main.py b/mcp_nvd/main.py
+index 84abe2d..2af3dbe 100644
+--- a/mcp_nvd/main.py
++++ b/mcp_nvd/main.py
+@@ -36,7 +36,7 @@ def main():
+     parser = argparse.ArgumentParser(description="mcp-nvd: MCP server for NVD API")
+     parser.add_argument(
+         "--transport",
+-        choices=["stdio", "sse"],
++        choices=["stdio", "sse", "streamable-http"],
+         default="stdio",
+         help="Transport protocol to use (stdio or sse)"
+     )
+@@ -56,6 +56,10 @@ def main():
+     # Handle the transport mode
+     if args.transport == "stdio":
+         mcp.run(transport=args.transport)
++    elif args.transport == "streamable-http":
++        mcp.settings.host = args.host
++        mcp.settings.port = args.port
++        mcp.run(transport=args.transport)
+     else:  # sse mode
+         mcp_server = mcp._mcp_server  # noqa: WPS437
+         starlette_app = create_starlette_app(mcp_server, debug=True)
+-- 
+2.98.0
+

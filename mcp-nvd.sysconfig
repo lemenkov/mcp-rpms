@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Peter Lemenkov <lemenkov@gmail.com>
+# SPDX-License-Identifier: MIT
+
+# Configuration for mcp-nvd.service.
+#
+# NVD_API_KEY is optional but strongly recommended: without it the server
+# queries the NVD API anonymously, which is subject to a much lower rate limit.
+# Request a free key at https://nvd.nist.gov/developers/request-an-api-key
+HOST=127.0.0.1
+PORT=8813
+NVD_API_KEY=

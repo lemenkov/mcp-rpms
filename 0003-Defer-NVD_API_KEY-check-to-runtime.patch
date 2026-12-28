@@ -1,0 +1,32 @@
+--- a/mcp_nvd/server.py
++++ b/mcp_nvd/server.py
+@@ -27,14 +27,11 @@
+ 
+ load_dotenv()
+ NVD_API_KEY = os.getenv("NVD_API_KEY")
+-if not NVD_API_KEY:
+-    raise ValueError("NVD_API_KEY environment variable not set")
+ 
+ BASE_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+-HEADERS = {
+-    "apiKey": NVD_API_KEY,
+-    "Content-Type": "application/json"
+-}
++HEADERS = {"Content-Type": "application/json"}
++if NVD_API_KEY:
++    HEADERS["apiKey"] = NVD_API_KEY
+ 
+ MCP_SERVER_NAME = "mcp-nvd"
+ 
+@@ -44,6 +41,11 @@
+     datefmt='%Y-%m-%d %H:%M:%S'
+ )
+ logger = logging.getLogger(MCP_SERVER_NAME)
++if not NVD_API_KEY:
++    logger.warning(
++        "NVD_API_KEY is not set; querying the NVD API anonymously, "
++        "which is subject to a much lower rate limit"
++    )
+ 
+ deps = ["starlette", "python-dotenv", "uvicorn", "httpx"]
+ mcp = FastMCP(MCP_SERVER_NAME, dependencies=deps)

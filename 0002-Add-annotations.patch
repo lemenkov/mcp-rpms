@@ -1,0 +1,58 @@
+From c050d6118f94af6b3369bd34ea7d93c0cc9ff788 Mon Sep 17 00:00:00 2001
+From: Peter Lemenkov <lemenkov@gmail.com>
+Date: Fri, 26 Jun 2026 17:07:33 +0200
+Subject: [PATCH 2/2] Add annotations
+
+Signed-off-by: Peter Lemenkov <lemenkov@gmail.com>
+Assisted-by: Claude (Anthropic) <https://claude.ai>
+---
+ mcp_nvd/server.py | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/mcp_nvd/server.py b/mcp_nvd/server.py
+index 77a624b..27bd7a2 100644
+--- a/mcp_nvd/server.py
++++ b/mcp_nvd/server.py
+@@ -21,6 +21,7 @@ import logging
+ import httpx
+ from dotenv import load_dotenv
+ from mcp.server.fastmcp import FastMCP
++from mcp.types import ToolAnnotations
+ import os
+ from typing import Dict, Any
+ 
+@@ -145,7 +146,14 @@ def format_cve(cve: Dict[str, Any], concise: bool = False) -> str:
+         logger.error(f"Error formatting CVE {cve.get('id', 'unknown')}: {str(e)}")
+         return f"Error processing CVE: {str(e)}"
+ 
+-@mcp.tool()
++@mcp.tool(
++    annotations=ToolAnnotations(
++        readOnlyHint=True,
++        destructiveHint=False,
++        idempotentHint=True,
++        openWorldHint=True,
++    )
++)
+ async def get_cve(cve_id: str, concise: bool = False) -> str:
+     """Get a CVE based on the ID and return a formatted string with detailed attributes."""
+     url = f"{BASE_URL}?cveId={cve_id}"
+@@ -158,7 +166,14 @@ async def get_cve(cve_id: str, concise: bool = False) -> str:
+     logger.info(f"Processing CVE: {cve_id}")
+     return format_cve(cve, concise)
+ 
+-@mcp.tool()
++@mcp.tool(
++    annotations=ToolAnnotations(
++        readOnlyHint=True,
++        destructiveHint=False,
++        idempotentHint=True,
++        openWorldHint=True,
++    )
++)
+ async def search_cve(keyword: str, exact_match: bool = False, concise: bool = False, results: int = 10) -> str:
+     """Search CVEs by keyword and return formatted results matching the get_cve format."""
+     params = {
+-- 
+2.98.0
+
