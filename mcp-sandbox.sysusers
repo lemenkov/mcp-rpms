@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Peter Lemenkov <lemenkov@gmail.com>
+# SPDX-License-Identifier: MIT
+
+# Unprivileged system user that runs the rootless sandbox containers. Its home
+# doubles as the rootless podman image store. Note: subuid/subgid ranges and
+# `loginctl enable-linger` must still be set up by the admin (see the README) —
+# sysusers.d cannot provision those, and rootless podman needs both.
+u sandbox - "MCP scientific sandbox" /var/lib/mcp-sandbox /bin/bash

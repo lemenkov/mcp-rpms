@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Peter Lemenkov <lemenkov@gmail.com>
+# SPDX-License-Identifier: MIT
+
+# Staging directory for by-reference capability outputs. In production this is
+# a size-capped tmpfs mount (see %{_datadir}/mcp-sandbox/outputs.fstab.example);
+# this entry just guarantees the mountpoint exists, owned by the sandbox user,
+# when no tmpfs is mounted over it.
+d /var/cache/mcp-sandbox 0755 sandbox sandbox -
+d /var/cache/mcp-sandbox/outputs 0755 sandbox sandbox -
