@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Peter Lemenkov <lemenkov@gmail.com>
+# SPDX-License-Identifier: MIT
+
+# Per-instance configuration for mcp-bugzilla@redhat.service.
+#
+# To serve another Bugzilla, copy this file to /etc/sysconfig/mcp-bugzilla-<name>,
+# set BUGZILLA_SERVER and a UNIQUE port, then:
+#   systemctl enable --now mcp-bugzilla@<name>
+# SUSE (mcp-bugzilla-suse) and Mozilla (mcp-bugzilla-mozilla) examples ship
+# alongside this one.
+#
+# Authentication is left to the operator of each instance. Anonymous access
+# (empty BUGZILLA_API_KEY) can read public bugs; set a key for private bugs or
+# higher rate limits. Red Hat Bugzilla requires bearer auth (set below); most
+# other instances use query auth. Keys are read from the environment only, never
+# placed on the command line.
+BUGZILLA_SERVER=https://bugzilla.redhat.com
+BUGZILLA_AUTH_MODE=bearer
+BUGZILLA_API_KEY=
+MCP_READ_ONLY=true
+MCP_HOST=127.0.0.1
+MCP_PORT=8810

@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 Peter Lemenkov <lemenkov@gmail.com>
+# SPDX-License-Identifier: MIT
+
+Name:           mcp-bugzilla
+Version:        0.23.0
+Release:        %autorelease
+Summary:        MCP server for Bugzilla
+License:        Apache-2.0
+URL:            https://github.com/openSUSE/mcp-bugzilla
+Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+# Relax the upstream version pins for distribution packaging: lower the fastmcp
+# floor to the 3.x that Fedora ships, and lift the uv_build build-backend ceiling
+# to admit rawhide's 0.14.x. Submitted upstream; drop once a release carries it.
+Patch0:         %{name}-relax-pins.patch
+# systemd template unit + example per-instance EnvironmentFiles. The third-party
+# upstream ships none, so they are carried here in the (MIT) packaging repo.
+Source1:        mcp-bugzilla@.service
+Source2:        mcp-bugzilla-redhat
+Source3:        mcp-bugzilla-suse
+Source4:        mcp-bugzilla-mozilla
+BuildArch:      noarch
+BuildRequires:  systemd-rpm-macros
+BuildSystem:    pyproject
+BuildOption(install): mcp_bugzilla
+# Also make it installable as python3-mcp-bugzilla
+%py_provides    python3-%{name}
+
+%description
+An MCP (Model Context Protocol) server that bridges AI clients with Bugzilla
+instances over the Bugzilla REST API: search bugs, read bug details, comments,
+history, attachments and flags, and -- when explicitly enabled -- modify bugs.
+It supports a read-only mode and server-side exclusion rules that hide sensitive
+bugs from every tool.
+
+The target Bugzilla is configurable, so the same server works with Red Hat
+Bugzilla, SUSE's Bugzilla, Mozilla or any other instance. It is packaged as a
+systemd template, one instance per Bugzilla: enable mcp-bugzilla@redhat,
+mcp-bugzilla@suse or mcp-bugzilla@mozilla, each configured from
+/etc/sysconfig/mcp-bugzilla-*.
+
+%install -a
+install -Dpm0644 %{SOURCE1} %{buildroot}%{_unitdir}/mcp-bugzilla@.service
+install -Dpm0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/sysconfig/mcp-bugzilla-redhat
+install -Dpm0644 %{SOURCE3} %{buildroot}%{_sysconfdir}/sysconfig/mcp-bugzilla-suse
+install -Dpm0644 %{SOURCE4} %{buildroot}%{_sysconfdir}/sysconfig/mcp-bugzilla-mozilla
+
+%post
+%systemd_post mcp-bugzilla@.service
+
+%preun
+%systemd_preun mcp-bugzilla@\*.service
+
+%postun
+%systemd_postun_with_restart mcp-bugzilla@\*.service
+
+%files -f %{pyproject_files}
+%doc README.md
+%config(noreplace) %{_sysconfdir}/sysconfig/mcp-bugzilla-redhat
+%config(noreplace) %{_sysconfdir}/sysconfig/mcp-bugzilla-suse
+%config(noreplace) %{_sysconfdir}/sysconfig/mcp-bugzilla-mozilla
+%{_bindir}/mcp-bugzilla
+%{_unitdir}/mcp-bugzilla@.service
+
+%changelog
+%autochangelog

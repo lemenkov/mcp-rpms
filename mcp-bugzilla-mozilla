@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Peter Lemenkov <lemenkov@gmail.com>
+# SPDX-License-Identifier: MIT
+
+# Per-instance configuration for mcp-bugzilla@mozilla.service.
+# See mcp-bugzilla-redhat for the full notes on authentication and adding hubs.
+BUGZILLA_SERVER=https://bugzilla.mozilla.org
+BUGZILLA_AUTH_MODE=query
+BUGZILLA_API_KEY=
+MCP_READ_ONLY=true
+MCP_HOST=127.0.0.1
+MCP_PORT=8812

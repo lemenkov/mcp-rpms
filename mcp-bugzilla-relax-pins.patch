@@ -1,0 +1,18 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -6,7 +6,7 @@
+ requires-python = ">=3.13"
+ 
+ dependencies = [
+-    "fastmcp==4.2.9",
++    "fastmcp>=3.2.4",
+     "httpx-retries>=0.5.0",
+ ]
+ 
+@@ -24,5 +24,5 @@
+ py-modules = ["mcp_utils", "server"]
+ 
+ [build-system]
+-requires = ["uv_build>=0.11.16,<0.14.0"]
++requires = ["uv_build>=0.11.16,<0.15.0"]
+ build-backend = "uv_build"

@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Peter Lemenkov <lemenkov@gmail.com>
+# SPDX-License-Identifier: MIT
+
+[Unit]
+Description=Bugzilla MCP Server (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+EnvironmentFile=/etc/sysconfig/mcp-bugzilla-%i
+ExecStart=/usr/bin/mcp-bugzilla --bugzilla-server ${BUGZILLA_SERVER} --host ${MCP_HOST} --port ${MCP_PORT} --bugzilla-auth-mode ${BUGZILLA_AUTH_MODE}
+Restart=always
+RestartSec=3
+
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
