@@ -19,6 +19,9 @@ Source2:        mcp-bugzilla-redhat
 Source3:        mcp-bugzilla-suse
 Source4:        mcp-bugzilla-mozilla
 BuildArch:      noarch
+BuildRequires:  pytest
+BuildRequires:  python-pytest-asyncio
+BuildRequires:  python-respx
 BuildRequires:  systemd-rpm-macros
 BuildSystem:    pyproject
 BuildOption(install): mcp_bugzilla
@@ -38,11 +41,18 @@ systemd template, one instance per Bugzilla: enable mcp-bugzilla@redhat,
 mcp-bugzilla@suse or mcp-bugzilla@mozilla, each configured from
 /etc/sysconfig/mcp-bugzilla-*.
 
+%prep -a
+# Clear the spurious executable bit upstream sets on README.md.
+chmod 0644 README.md
+
 %install -a
 install -Dpm0644 %{SOURCE1} %{buildroot}%{_unitdir}/mcp-bugzilla@.service
 install -Dpm0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/sysconfig/mcp-bugzilla-redhat
 install -Dpm0644 %{SOURCE3} %{buildroot}%{_sysconfdir}/sysconfig/mcp-bugzilla-suse
 install -Dpm0644 %{SOURCE4} %{buildroot}%{_sysconfdir}/sysconfig/mcp-bugzilla-mozilla
+
+%check -a
+%pytest
 
 %post
 %systemd_post mcp-bugzilla@.service
