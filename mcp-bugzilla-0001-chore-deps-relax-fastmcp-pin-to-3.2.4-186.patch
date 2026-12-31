@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Peter Lemenkov <lemenkov@gmail.com>
+Date: Mon, 28 Dec 2026 09:30:40 +0100
+Subject: [PATCH] chore(deps): relax fastmcp pin to >=3.2.4 (#186)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The fastmcp dependency is held at an exact version (currently
+==4.2.10), originally introduced by an automated Dependabot bump. An
+exact pin forces one specific fastmcp release and blocks distributions
+that package fastmcp: Fedora, for example, ships fastmcp 3.4.11, so the
+exact pin makes the server unusable from system packages and forces a
+private virtualenv.
+
+The server runs unmodified on the 3.x line — it has been running in
+production on fastmcp 3.2.4 — so relax the exact pin to a >=3.2.4 floor.
+3.2.4 is a conservative, battle-tested minimum (the true floor is likely
+lower, but 3.2.4 is confirmed working).
+
+Signed-off-by: Peter Lemenkov <lemenkov@gmail.com>
+Co-authored-by: Claude Opus 4.8 <noreply@anthropic.com>
+
+diff --git a/pyproject.toml b/pyproject.toml
+index a2e7baa..9fb726d 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -6,7 +6,7 @@ readme = "README.md"
+ requires-python = ">=3.13"
+ 
+ dependencies = [
+-    "fastmcp==4.2.10",
++    "fastmcp>=3.2.4",
+     "httpx-retries>=0.5.0",
+ ]
+ 

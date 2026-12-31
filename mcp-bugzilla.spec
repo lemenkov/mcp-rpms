@@ -10,17 +10,14 @@ Summary:        MCP server for Bugzilla
 License:        Apache-2.0 AND MIT
 URL:            https://github.com/openSUSE/mcp-bugzilla
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-# Relax the upstream version pins for distribution packaging: lower the fastmcp
-# floor to the 3.x that Fedora ships, and lift the uv_build build-backend ceiling
-# to admit rawhide's 0.14.x. Merged upstream but not yet in a release; drop once
-# a release past v0.23.0 carries it.
-Patch0:         %{name}-relax-pins.patch
 # systemd template unit + example per-instance EnvironmentFiles. The third-party
 # upstream ships none, so they are carried here in the (MIT) packaging repo.
 Source1:        mcp-bugzilla@.service
 Source2:        mcp-bugzilla-redhat
 Source3:        mcp-bugzilla-suse
 Source4:        mcp-bugzilla-mozilla
+Patch:          mcp-bugzilla-0001-chore-deps-relax-fastmcp-pin-to-3.2.4-186.patch
+Patch:          mcp-bugzilla-0003-chore-add-Apache-2.0-LICENSE-file.patch
 # NOTE: upstream (openSUSE) ships no license text, so rpm --licensefiles is
 # empty. Fedora forbids the packager from adding a substitute license file, so
 # there is deliberately no %%license here; the fix was requested upstream
