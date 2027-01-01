@@ -16,6 +16,10 @@
 # placed on the command line.
 BUGZILLA_SERVER=https://bugzilla.redhat.com
 BUGZILLA_AUTH_MODE=bearer
+# Red Hat Bugzilla also needs MCP_AUTH_HEADER: it names the HTTP header a client
+# or reverse proxy uses to hand this server the API key per request. Required for
+# authenticated (write) access; harmless while read-only/anonymous.
+MCP_AUTH_HEADER=ApiKey
 BUGZILLA_API_KEY=
 MCP_READ_ONLY=true
 MCP_HOST=127.0.0.1
